@@ -28,6 +28,7 @@ directory = Path(sys.argv[1])
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200 if self.path == "/" else 404)
+        self.send_header("Content-Length", "4")
         self.end_headers()
         self.wfile.write(b"lab\n")
 
@@ -47,10 +48,9 @@ done
 port=$(cat "$fixture/port")
 scripts/network/tcp.sh localhost "$port" >/dev/null
 CURL_CA_BUNDLE="$fixture/local.pem" scripts/network/http.sh "https://localhost:$port/" >/dev/null
-if CURL_CA_BUNDLE="$fixture/local.pem" scripts/network/http.sh "https://localhost:$port/missing" >/dev/null 2>&1; then
-  printf 'Expected the HTTP check to report a 404 failure\n' >&2
-  exit 1
-fi
+status=0
+CURL_CA_BUNDLE="$fixture/local.pem" scripts/network/http.sh "https://localhost:$port/missing" >/dev/null 2>&1 || status=$?
+[[ $status == 22 ]]
 SSL_CERT_FILE="$fixture/local.pem" scripts/tls/check.sh localhost "$port" >/dev/null 2>&1
 printf '\n' | scripts/tls/inspect-pfx.sh "$fixture/local.pfx" >/dev/null 2>&1
 printf 'Local TCP, HTTP, TLS and PFX fixtures passed\n'
