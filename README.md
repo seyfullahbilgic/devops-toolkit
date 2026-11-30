@@ -17,6 +17,6 @@ Read-only Linux, network, Kubernetes, Docker and certificate diagnostics. Run fr
 | `scripts/docker/disk.sh ` |
 | `scripts/storage/usage.sh ` |
 
-Use `scripts/network/dns.sh localhost` for a local check. Commands exit nonzero on errors. Run `shellcheck scripts/*/*.sh tests/*.sh` and `bash tests/smoke.sh` to verify the toolkit. Live Kubernetes and TLS endpoints require your own authorized test environment.
+Use `scripts/network/dns.sh localhost` for a local check. Commands exit nonzero on errors. Run `shellcheck scripts/*/*.sh tests/*.sh` and `bash tests/smoke.sh` to verify the toolkit. The smoke tests use a temporary local HTTPS endpoint and generated PFX. Verify Kubernetes and Docker commands using your own test context.
 
 [Maintainer website](https://seyfullahbilgic.com)

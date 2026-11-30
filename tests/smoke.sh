@@ -11,3 +11,4 @@ for script in network/tcp network/http tls/check tls/inspect-pfx kubernetes/pods
   "scripts/$script.sh" >/dev/null 2>&1 || status=$?
   [[ $status == 2 ]]
 done
+bash tests/network-fixtures.sh
