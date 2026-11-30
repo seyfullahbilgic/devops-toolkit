@@ -1,5 +1,7 @@
 # DevOps Toolkit
 
+[![Main CI](https://github.com/seyfullahbilgic/devops-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/seyfullahbilgic/devops-toolkit/actions/workflows/ci.yml?query=branch%3Amain)
+
 Read-only Linux, network, Kubernetes, Docker and certificate diagnostics. Run from a clone with Bash. Install the relevant client for each script: curl, OpenSSL, kubectl or Docker. Linux system checks use standard procps and coreutils. Kubernetes requires a context and namespace with read access. Docker uses the configured client context. The PFX tool prompts for its import password and reports leaf certificate metadata.
 
 | Command |
@@ -38,3 +40,7 @@ LAST SEEN   TYPE     REASON              OBJECT                   MESSAGE
 ```
 
 The dedicated kind workflow exercises both commands with a service account whose role lacks write permissions. Pod suffixes, ages and events vary by run.
+
+## License
+
+[MIT](LICENSE)
