@@ -12,3 +12,17 @@ jobs:
       - run: shellcheck scripts/*/*.sh tests/*.sh && bash tests/smoke.sh
       - name: Scan Git history
         run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.0 git /repo --redact=100 --log-opts="--all"
+  kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kind
+        run: |
+          curl -fsSL https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64 -o "$RUNNER_TEMP/kind"
+          chmod +x "$RUNNER_TEMP/kind"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: kind create cluster --name toolkit-ci --image kindest/node:v1.34.0 --wait 120s
+      - run: bash tests/kind-smoke.sh
+      - if: always()
+        run: kind delete cluster --name toolkit-ci

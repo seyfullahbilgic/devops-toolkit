@@ -17,6 +17,24 @@ Read-only Linux, network, Kubernetes, Docker and certificate diagnostics. Run fr
 | `scripts/docker/disk.sh ` |
 | `scripts/storage/usage.sh ` |
 
-Use `scripts/network/dns.sh localhost` for a local check. Commands exit nonzero on errors. Run `shellcheck scripts/*/*.sh tests/*.sh` and `bash tests/smoke.sh` to verify the toolkit. The smoke tests use a temporary local HTTPS endpoint and generated PFX. Verify Kubernetes and Docker commands using your own test context.
+Use `scripts/network/dns.sh localhost` for a local check. Commands exit nonzero on errors. Run `shellcheck scripts/*/*.sh tests/*.sh` and `bash tests/smoke.sh` to verify the toolkit. The smoke tests use a temporary local HTTPS endpoint and generated PFX. Use your own test context to inspect Docker output.
 
 [Maintainer website](https://seyfullahbilgic.com)
+
+## Kubernetes diagnostics
+
+Pass the context and namespace explicitly. These tools read Pods, Deployments and Events using `kubectl get`. A namespace-scoped role with `get` and `list` on those resources is sufficient.
+
+```console
+$ scripts/kubernetes/pods.sh kind-toolkit-ci toolkit-test
+NAME                          READY   STATUS    RESTARTS   AGE   ...
+sample-web-<generated-name>   1/1     Running   0          45s   ...
+
+$ scripts/kubernetes/deployments.sh kind-toolkit-ci toolkit-test
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   ...
+sample-web   1/1     1            1           45s   ...
+LAST SEEN   TYPE     REASON              OBJECT                   MESSAGE
+45s         Normal   ScalingReplicaSet   deployment/sample-web    Scaled up replica set ...
+```
+
+The dedicated kind workflow exercises both commands with a service account whose role lacks write permissions. Pod suffixes, ages and events vary by run.
